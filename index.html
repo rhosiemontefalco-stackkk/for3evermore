@@ -24,7 +24,7 @@ label{display:block;margin:.6rem 0;font-weight:600}input,textarea{display:block;
 <script>
 // EDIT YOUR TEXT HERE. Use \n for a new line.
 const TEXT={title:"For3evermore Registration Form",kitname:"For3vermore kit",intro:"Venue: \nEvent date: \nForms are open until: ",kit:"Price: \nWhat is inside: ",onlinename:"Online Kit",onlineinfo:"",onsitename:"Onsite Kit",onsiteinfo:"",basicname:"Basic Kit",basicinfo:"",premiumname:"Premium Kit",premiuminfo:"",GCash:"GCash number: ",MariBank:"MariBank number: ",GoTyme:"GoTyme number: ",Maya:"Maya number: ",PayPal:"PayPal email or link: "};
-const all=s=>[...document.querySelectorAll(s)],form=document.forms.registration,steps=all('.step');let cur=0;
+const all=s=>[...document.querySelectorAll(s)],form=document.forms.registration,steps=all('.step');let cur=0;form.noValidate=true;
 all('[data-c]').forEach(e=>e.textContent=TEXT[e.dataset.c]);
 function show(i){cur=i;steps.forEach((s,j)=>s.hidden=j!==i);scrollTo(0,0)}
 all('.back').forEach(b=>b.onclick=()=>show(cur-1));
