@@ -44,10 +44,10 @@ const $=i=>document.getElementById(i),names={title:'Form title',kitname:'Kit nam
 function paint(){all('[data-c]').forEach(e=>e.textContent=TEXT[e.dataset.c])}
 fetch('/api/site').then(r=>r.json()).then(d=>{Object.assign(TEXT,d.text);paint();d.images.forEach(k=>swap(k))}).catch(()=>{});
 function swap(k){all('[data-k="'+k+'"]').forEach(i=>i.src='/api/site?img='+k+'&t='+Date.now())}
-const post=b=>fetch('/api/site',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...auth,...b})}).then(r=>{if(!r.ok)throw 0});
+const post=b=>fetch('/api/site',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...auth,...b})}).then(r=>{if(!r.ok)throw r.status});
 const say=m=>$('omsg').textContent=m;
 $('olink').onclick=e=>{e.preventDefault();$(auth?'studio':'login').hidden=false;say('')};
-$('ogo').onclick=async()=>{auth={email:$('oe').value,password:$('op').value};try{await post({})}catch(x){auth=null;return say('Sign-in failed.')}
+$('ogo').onclick=async()=>{auth={email:$('oe').value,password:$('op').value};try{await post({})}catch(x){auth=null;return say(x===401||x===403?'Wrong Gmail or password (error '+x+').':x===404?'Sign-in server not found (error 404).':typeof x==='number'?'Server problem (error '+x+').':'No connection to the server.')}
 $('login').hidden=true;$('studio').hidden=false;say('');$('op').value='';$('fields').textContent='';
 for(const k in TEXT){const l=document.createElement('label'),t=document.createElement('textarea');l.textContent=names[k]||k+' details';t.value=TEXT[k];t.dataset.f=k;l.append(t);$('fields').append(l)}
 $('okey').textContent='';all('[data-k]').forEach(i=>$('okey').add(new Option(i.dataset.k)))};
